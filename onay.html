@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>CeptePet — Hesap Onayı</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .center { text-align: center; padding: 36px 22px; }
+  .big { font-size: 64px; line-height: 1; margin-bottom: 12px; }
+  .btn {
+    display: inline-block; margin-top: 18px; padding: 14px 26px; border-radius: 14px;
+    background: linear-gradient(135deg, #ff6a88, #b14dff 50%, #5b3bff); color: #fff;
+    text-decoration: none; font-weight: 800;
+  }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="logo">🐾</div>
+    <div class="brand">CeptePet<small>Pati dostun cebinde</small></div>
+  </header>
+
+  <div id="ok" class="card center">
+    <div class="big">✅</div>
+    <h1>Hesabın onaylandı!</h1>
+    <p class="updated" style="margin-bottom:0">E-posta adresin doğrulandı. Artık CeptePet uygulamasına dönüp
+      e-posta ve şifrenle giriş yapabilirsin. 🐶🐱</p>
+    <a class="btn" href="ceptepet://">Uygulamayı aç</a>
+    <p class="updated" style="margin:14px 0 0;font-size:13px">Düğme çalışmazsa bu sayfayı kapatıp uygulamayı kendin açman yeterli.</p>
+  </div>
+
+  <div id="err" class="card center hidden">
+    <div class="big">⏳</div>
+    <h1>Bağlantının süresi dolmuş</h1>
+    <p class="updated" style="margin-bottom:0">Bu onay bağlantısı daha önce kullanılmış ya da süresi dolmuş olabilir.
+      Hesabın zaten onaylandıysa uygulamadan giriş yapabilirsin. Giriş yapamıyorsan uygulamadan tekrar kayıt olmayı
+      deneyerek yeni bir onay e-postası alabilirsin.</p>
+    <a class="btn" href="ceptepet://">Uygulamayı aç</a>
+  </div>
+
+  <p class="updated" style="text-align:center">Yardım için: <a href="mailto:mmabitek@gmail.com">mmabitek@gmail.com</a></p>
+</main>
+<script>
+  // Supabase onaydan sonra adresin sonuna oturum ya da hata bilgisi ekler.
+  // Hata varsa uyarıyı göster; her durumda bu bilgileri adres çubuğundan temizle.
+  (function () {
+    var raw = (location.hash || '').replace(/^#/, '') + '&' + (location.search || '').replace(/^\?/, '');
+    if (/(^|&)error(_code)?=/.test(raw)) {
+      document.getElementById('ok').classList.add('hidden');
+      document.getElementById('err').classList.remove('hidden');
+    }
+    if (location.hash || location.search) {
+      try { history.replaceState(null, '', location.pathname); } catch (e) {}
+    }
+  })();
+</script>
+</body>
+</html>
